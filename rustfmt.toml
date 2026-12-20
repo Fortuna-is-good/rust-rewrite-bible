@@ -1,1 +1,1 @@
-ignore = ["src/data"]
+edition = "2021"

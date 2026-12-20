@@ -1,6 +1,6 @@
-# Contributing to rust-bible
+# Contributing to rust-rewrite-bible
 
-Thank you for helping improve **rust-bible**, a dependency-free Rust library (`bible_rs`) and command-line reader (`rust-bible`) that embeds **55 Bible translations** across **41 language labels** as static Rust source data. The collection currently includes 30 Public Domain translations, 23 CC BY-SA 4.0 translations, 1 CC BY 4.0 translation, and 1 CC BY 3.0 Brazil translation: 52 full 66-book Bibles, 1 Old Testament, and 2 New Testaments.
+Thank you for helping improve **rust-rewrite-bible** (Rust 重写圣经), a dependency-free Rust library (`bible_rs`) and command-line reader (`rust-bible`) that embeds **55 Bible translations** across **41 language labels** as static Rust source data. The collection currently includes 30 Public Domain translations, 23 CC BY-SA 4.0 translations, 1 CC BY 4.0 translation, and 1 CC BY 3.0 Brazil translation: 52 full 66-book Bibles, 1 Old Testament, and 2 New Testaments.
 
 Contributions are welcome: bug reports, parser/reference/search/CLI fixes, tooling improvements, documentation, verified metadata corrections, and well-licensed new translations. By participating, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md). For security vulnerabilities, do not open a public issue; follow [SECURITY.md](SECURITY.md).
 

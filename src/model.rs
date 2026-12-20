@@ -257,10 +257,7 @@ impl Translation {
     }
 
     pub fn chapter_count(&self) -> usize {
-        self.books
-            .iter()
-            .map(|book| book.chapter_count())
-            .sum()
+        self.books.iter().map(|book| book.chapter_count()).sum()
     }
 
     pub fn verse_count(&self) -> usize {

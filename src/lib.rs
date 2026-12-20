@@ -1,6 +1,7 @@
 #![forbid(unsafe_code)]
 #![deny(missing_debug_implementations)]
 
+#[rustfmt::skip]
 pub mod data;
 pub mod model;
 pub mod reference;
@@ -18,8 +19,8 @@ pub use reference::{
     ReferenceError, CANONICAL_BOOKS,
 };
 pub use registry::{
-    select_translations_flexible, translations_for_languages, validate_registry,
-    LanguageSummary, LookupError,
+    select_translations_flexible, translations_for_languages, validate_registry, LanguageSummary,
+    LookupError,
 };
 pub use search::{search, SearchError, SearchMatch, SearchOptions, SearchResult};
 
@@ -62,12 +63,8 @@ impl<'a> ChapterContent<'a> {
         canonical_reference_string(
             self.book.id,
             self.chapter.number,
-            self.chapter
-                .first_verse_number()
-                .unwrap_or(1),
-            self.chapter
-                .last_verse_number()
-                .unwrap_or(1),
+            self.chapter.first_verse_number().unwrap_or(1),
+            self.chapter.last_verse_number().unwrap_or(1),
         )
     }
 }
@@ -130,11 +127,7 @@ pub fn validate() -> Result<(), String> {
 fn translation_not_found(query: &str) -> BibleError {
     match registry::resolve_translation(query) {
         Err(LookupError::Ambiguous(query, candidates)) => {
-            BibleError::AmbiguousTranslation(format!(
-                "{} ({})",
-                query,
-                candidates.join(", ")
-            ))
+            BibleError::AmbiguousTranslation(format!("{} ({})", query, candidates.join(", ")))
         }
         _ => BibleError::TranslationNotFound(query.to_string()),
     }
@@ -171,18 +164,14 @@ pub fn select_translations<S: AsRef<str>>(
     registry::select_translations(specs)
 }
 
-pub fn statistics(
-    query: Option<&str>,
-) -> Result<Vec<TranslationStats>, BibleError> {
+pub fn statistics(query: Option<&str>) -> Result<Vec<TranslationStats>, BibleError> {
     match query {
         Some(query) => {
-            let translation = resolve_translation(query).map_err(|_| translation_not_found(query))?;
+            let translation =
+                resolve_translation(query).map_err(|_| translation_not_found(query))?;
             Ok(vec![translation.statistics()])
         }
-        None => Ok(translations()
-            .iter()
-            .map(Translation::statistics)
-            .collect()),
+        None => Ok(translations().iter().map(Translation::statistics).collect()),
     }
 }
 
@@ -192,9 +181,9 @@ pub fn read_chapter(
 ) -> Result<ChapterContent<'static>, BibleError> {
     let translation = resolve_translation(translation_query)
         .map_err(|_| translation_not_found(translation_query))?;
-    let book = reference
-        .book
-        .ok_or_else(|| BibleError::BookNotFound(reference.book_id().unwrap_or_default().to_string()))?;
+    let book = reference.book.ok_or_else(|| {
+        BibleError::BookNotFound(reference.book_id().unwrap_or_default().to_string())
+    })?;
     let book_data = translation
         .book_by_id(book.id)
         .ok_or_else(|| BibleError::BookNotFound(book.id.to_string()))?;
@@ -218,9 +207,9 @@ pub fn read_verse_range(
 ) -> Result<Vec<VerseReference<'static>>, BibleError> {
     let translation = resolve_translation(translation_query)
         .map_err(|_| translation_not_found(translation_query))?;
-    let book = reference
-        .book
-        .ok_or_else(|| BibleError::BookNotFound(reference.book_id().unwrap_or_default().to_string()))?;
+    let book = reference.book.ok_or_else(|| {
+        BibleError::BookNotFound(reference.book_id().unwrap_or_default().to_string())
+    })?;
     let book_data = translation
         .book_by_id(book.id)
         .ok_or_else(|| BibleError::BookNotFound(book.id.to_string()))?;
@@ -234,24 +223,24 @@ pub fn read_verse_range(
     let (start, end) = match (reference.verse_start, reference.verse_end) {
         (Some(start), Some(end)) => (start, end),
         (None, None) => {
-            let start = chapter
-                .first_verse_number()
-                .ok_or_else(|| BibleError::VerseNotFound(format!("{} {}", book.id, chapter_number)))?;
-            let end = chapter
-                .last_verse_number()
-                .ok_or_else(|| BibleError::VerseNotFound(format!("{} {}", book.id, chapter_number)))?;
+            let start = chapter.first_verse_number().ok_or_else(|| {
+                BibleError::VerseNotFound(format!("{} {}", book.id, chapter_number))
+            })?;
+            let end = chapter.last_verse_number().ok_or_else(|| {
+                BibleError::VerseNotFound(format!("{} {}", book.id, chapter_number))
+            })?;
             (start, end)
         }
         (Some(start), None) => {
-            let last = chapter
-                .last_verse_number()
-                .ok_or_else(|| BibleError::VerseNotFound(format!("{} {}", book.id, chapter_number)))?;
+            let last = chapter.last_verse_number().ok_or_else(|| {
+                BibleError::VerseNotFound(format!("{} {}", book.id, chapter_number))
+            })?;
             (start, last)
         }
         (None, Some(end)) => {
-            let first = chapter
-                .first_verse_number()
-                .ok_or_else(|| BibleError::VerseNotFound(format!("{} {}", book.id, chapter_number)))?;
+            let first = chapter.first_verse_number().ok_or_else(|| {
+                BibleError::VerseNotFound(format!("{} {}", book.id, chapter_number))
+            })?;
             (first, end)
         }
     };
@@ -286,9 +275,9 @@ pub fn compare_verse(
     reference: &Reference,
     translation_filter: Option<&[&str]>,
 ) -> Result<VerseComparison<'static>, BibleError> {
-    let book = reference
-        .book
-        .ok_or_else(|| BibleError::BookNotFound(reference.book_id().unwrap_or_default().to_string()))?;
+    let book = reference.book.ok_or_else(|| {
+        BibleError::BookNotFound(reference.book_id().unwrap_or_default().to_string())
+    })?;
     let chapter_number = reference
         .chapter
         .ok_or_else(|| BibleError::ChapterNotFound(book.id.to_string()))?;
@@ -308,10 +297,8 @@ pub fn compare_verse(
     let active_filter = translation_filter.filter(|filters| !filters.is_empty());
 
     let selected: Vec<&'static Translation> = match active_filter {
-        Some(filters) => {
-            registry::select_translations_flexible(filters)
-                .map_err(|error| BibleError::TranslationNotFound(error.to_string()))?
-        }
+        Some(filters) => registry::select_translations_flexible(filters)
+            .map_err(|error| BibleError::TranslationNotFound(error.to_string()))?,
         None => translations().iter().collect(),
     };
 

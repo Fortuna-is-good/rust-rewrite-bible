@@ -158,9 +158,7 @@ pub fn find_translation(query: &str) -> Option<&'static Translation> {
     resolve_translation(query).ok()
 }
 
-pub fn translations_for_language(
-    query: &str,
-) -> Result<Vec<&'static Translation>, LookupError> {
+pub fn translations_for_language(query: &str) -> Result<Vec<&'static Translation>, LookupError> {
     let needle = folded(query);
     if needle.is_empty() {
         return Err(LookupError::NotFound(query.to_string()));
@@ -178,13 +176,8 @@ pub fn translations_for_language(
     }
 }
 
-fn registry_order(
-    selected: Vec<&'static Translation>,
-) -> Vec<&'static Translation> {
-    let ids: HashSet<&'static str> = selected
-        .iter()
-        .map(|translation| translation.id)
-        .collect();
+fn registry_order(selected: Vec<&'static Translation>) -> Vec<&'static Translation> {
+    let ids: HashSet<&'static str> = selected.iter().map(|translation| translation.id).collect();
 
     translations()
         .iter()

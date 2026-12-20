@@ -136,11 +136,10 @@ fn matched_display(text: &str, char_index: usize, match_char_length: usize) -> S
         return String::new();
     }
 
-    let mut char_idx = 0usize;
     let mut start_byte: Option<usize> = None;
     let mut end_byte: Option<usize> = None;
 
-    for (byte_index, _ch) in text.char_indices() {
+    for (char_idx, (byte_index, _ch)) in text.char_indices().enumerate() {
         if char_idx == char_index && start_byte.is_none() {
             start_byte = Some(byte_index);
         }
@@ -148,7 +147,6 @@ fn matched_display(text: &str, char_index: usize, match_char_length: usize) -> S
             end_byte = Some(byte_index);
             break;
         }
-        char_idx += 1;
     }
 
     let start = start_byte.unwrap_or(0);
@@ -192,11 +190,7 @@ fn fold_query(value: &str) -> String {
 }
 
 /// Returns `(start_char_index, match_char_count)` measured in the original text.
-fn find_match(
-    text: &str,
-    normalized_query: &str,
-    case_sensitive: bool,
-) -> Option<(usize, usize)> {
+fn find_match(text: &str, normalized_query: &str, case_sensitive: bool) -> Option<(usize, usize)> {
     if normalized_query.is_empty() {
         return None;
     }
@@ -250,11 +244,7 @@ fn push_book_matches(
                         verse: verse.number,
                         text: verse.text,
                         first_match_char_index: Some(char_index),
-                        matched_text: Some(matched_display(
-                            verse.text,
-                            char_index,
-                            match_chars,
-                        )),
+                        matched_text: Some(matched_display(verse.text, char_index, match_chars)),
                     });
                 } else {
                     return false;

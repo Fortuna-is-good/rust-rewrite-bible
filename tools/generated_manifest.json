@@ -1,5 +1,5 @@
 {
-  "project": "rust-bible",
+  "project": "rust-rewrite-bible",
   "generator": "tools/generate_rust.py",
   "translations": [
     {

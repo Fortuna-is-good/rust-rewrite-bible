@@ -1,6 +1,6 @@
-# rust-bible
+# Rust 重写圣经
 
-[English](README.md) | **简体中文** | [繁體中文](README.zh-TW.md)
+**Rust Rewrite Bible** · [English](README.md) | **简体中文** | [繁體中文](README.zh-TW.md)
 
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
 
@@ -96,7 +96,7 @@ cargo test
 cargo run --release -- languages
 ```
 
-库的名称是 `bible_rs`；命令行程序的名称是 `rust-bible`。首次构建慢，因为编译器
+Cargo 包名是 `rust-rewrite-bible`；库的名称是 `bible_rs`；命令行程序的名称是 `rust-bible`。首次构建慢，因为编译器
 要读完 443 MB 源码；第二次构建快，因为编译器也不想再读一遍。
 
 ### 命令行命令

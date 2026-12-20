@@ -376,7 +376,7 @@ def main() -> None:
             generate_mod_rs(specs), encoding="utf-8", newline="\n"
         )
         manifest = {
-            "project": "rust-bible",
+            "project": "rust-rewrite-bible",
             "generator": "tools/generate_rust.py",
             "translations": summaries,
             "totals": {

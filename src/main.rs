@@ -4,8 +4,8 @@ use std::process;
 
 use bible_rs::{
     parse_reference, parse_reference_for_translation, resolve_translation, search,
-    select_translations, translations, translations_for_languages, validate, Coverage,
-    LookupError, Reference, ReferenceError, SearchError, SearchOptions, Testament, Translation,
+    select_translations, translations, translations_for_languages, validate, Coverage, LookupError,
+    Reference, ReferenceError, SearchError, SearchOptions, Testament, Translation,
 };
 
 const EXIT_INTERNAL: i32 = 1;
@@ -250,28 +250,26 @@ fn parse_arguments<I: IntoIterator<Item = String>>(
     })
 }
 
-fn selected_translations(
-    options: &GlobalOptions,
-) -> Result<Vec<&'static Translation>, CliError> {
+fn selected_translations(options: &GlobalOptions) -> Result<Vec<&'static Translation>, CliError> {
     let mut selected: Vec<&'static Translation> =
         if options.translations.is_empty() && options.languages.is_empty() {
-        translations().iter().collect()
-    } else {
-        let mut selected = Vec::new();
-        if !options.translations.is_empty() {
-            selected.extend(select_translations(&options.translations)?);
-        }
-        if !options.languages.is_empty() {
-            selected.extend(translations_for_languages(&options.languages)?);
-        }
-        selected.sort_by_key(|translation| translation.id);
-        selected.dedup_by(|left, right| left.id == right.id);
-        selected
-    };
+            translations().iter().collect()
+        } else {
+            let mut selected: Vec<&'static Translation> = Vec::new();
+            if !options.translations.is_empty() {
+                selected.extend(select_translations(&options.translations)?);
+            }
+            if !options.languages.is_empty() {
+                selected.extend(translations_for_languages(&options.languages)?);
+            }
+            selected.sort_by_key(|translation| translation.id);
+            selected.dedup_by(|left, right| left.id == right.id);
+            selected
+        };
 
     if let Some(value) = options.coverage.as_deref() {
-        let coverage = Coverage::parse(value)
-            .ok_or_else(|| usage(format!("unknown coverage '{}'", value)))?;
+        let coverage =
+            Coverage::parse(value).ok_or_else(|| usage(format!("unknown coverage '{}'", value)))?;
         selected.retain(|translation| translation.coverage == coverage);
     }
 
@@ -298,8 +296,7 @@ fn parse_testament(value: Option<&str>) -> Result<Option<Testament>, CliError> {
 
 fn validate_global_options(options: &GlobalOptions) -> Result<(), CliError> {
     if let Some(value) = options.coverage.as_deref() {
-        Coverage::parse(value)
-            .ok_or_else(|| usage(format!("unknown coverage '{}'", value)))?;
+        Coverage::parse(value).ok_or_else(|| usage(format!("unknown coverage '{}'", value)))?;
     }
     parse_testament(options.testament.as_deref())?;
     if options.limit == Some(0) {
@@ -326,7 +323,9 @@ fn ensure_positional_count(
     if positional.len() == expected {
         Ok(())
     } else if expected == 0 {
-        Err(usage(format!("{command} does not accept positional arguments")))
+        Err(usage(format!(
+            "{command} does not accept positional arguments"
+        )))
     } else {
         Err(usage(format!(
             "{command} expects {expected} positional argument(s), got {}",
@@ -340,9 +339,7 @@ fn parse_reference_across_translations(input: &str) -> Result<Reference, CliErro
         Ok(reference) => Ok(reference),
         Err(primary_error) => {
             for translation in translations() {
-                if let Ok(reference) =
-                    parse_reference_for_translation(input, translation, None)
-                {
+                if let Ok(reference) = parse_reference_for_translation(input, translation, None) {
                     return Ok(reference);
                 }
             }
@@ -354,8 +351,8 @@ fn parse_reference_across_translations(input: &str) -> Result<Reference, CliErro
 fn run_list(options: &GlobalOptions) -> Result<(), CliError> {
     let selected = selected_translations(options)?;
     println!(
-        "{:<16} {:<8} {:<5} {:<16} {} | {}",
-        "ID", "LANG", "COV", "LICENSE", "TITLE (EN)", "TITLE"
+        "{:<16} {:<8} {:<5} {:<16} TITLE (EN) | TITLE",
+        "ID", "LANG", "COV", "LICENSE"
     );
     for translation in selected {
         println!(
@@ -385,7 +382,10 @@ fn run_languages() {
 }
 
 fn run_books(translation: &Translation) {
-    println!("{} - {} / {}", translation.id, translation.title, translation.title_en);
+    println!(
+        "{} - {} / {}",
+        translation.id, translation.title, translation.title_en
+    );
     println!("{}", translation.coverage.display_name());
     println!("Old Testament:");
     for book in translation
@@ -665,9 +665,7 @@ fn main() {
     let parsed = match parse_arguments(env::args().skip(1)) {
         Ok(parsed) => parsed,
         Err(error) => {
-            eprintln!(
-                "Error: {error}\nRun 'rust-bible --help' for usage information."
-            );
+            eprintln!("Error: {error}\nRun 'rust-bible --help' for usage information.");
             process::exit(EXIT_USAGE);
         }
     };

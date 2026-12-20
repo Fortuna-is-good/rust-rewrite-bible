@@ -1,13 +1,13 @@
 use std::collections::HashSet;
 
 use bible_rs::model::Testament;
+use bible_rs::ReferenceError;
 use bible_rs::{
     canonical_book, compare_verse, list_languages, parse_reference,
     parse_reference_for_translation, read_chapter, read_verse_range, resolve_translation, search,
     select_translations, statistics, translations, translations_for_languages, validate,
     BibleError, LookupError, SearchError, SearchOptions, Translation, TranslationStats,
 };
-use bible_rs::ReferenceError;
 
 fn translation(id: &str) -> &'static Translation {
     resolve_translation(id).unwrap_or_else(|error| panic!("resolve {id}: {error}"))
@@ -36,15 +36,21 @@ fn registry_counts_and_validation() {
 fn coverage_and_license_counts() {
     let all = translations();
     assert_eq!(
-        all.iter().filter(|item| item.coverage.as_str() == "full").count(),
+        all.iter()
+            .filter(|item| item.coverage.as_str() == "full")
+            .count(),
         52
     );
     assert_eq!(
-        all.iter().filter(|item| item.coverage.as_str() == "ot").count(),
+        all.iter()
+            .filter(|item| item.coverage.as_str() == "ot")
+            .count(),
         1
     );
     assert_eq!(
-        all.iter().filter(|item| item.coverage.as_str() == "nt").count(),
+        all.iter()
+            .filter(|item| item.coverage.as_str() == "nt")
+            .count(),
         2
     );
 
@@ -55,7 +61,9 @@ fn coverage_and_license_counts() {
         30
     );
     assert_eq!(
-        all.iter().filter(|item| item.license.is_share_alike()).count(),
+        all.iter()
+            .filter(|item| item.license.is_share_alike())
+            .count(),
         23
     );
     assert_eq!(
@@ -171,8 +179,7 @@ fn ambiguous_and_unknown_translation_queries() {
         other => panic!("unexpected lookup error: {other}"),
     }
 
-    let error =
-        resolve_translation("zh-Hans").expect_err("zh-Hans has two translations");
+    let error = resolve_translation("zh-Hans").expect_err("zh-Hans has two translations");
     match error {
         LookupError::Ambiguous(query, candidates) => {
             assert_eq!(query, "zh-Hans");
@@ -191,20 +198,15 @@ fn ambiguous_and_unknown_translation_queries() {
 
 #[test]
 fn select_translations_and_language_filters() {
-    let selected =
-        select_translations(&["zh-cuv-s", "en-kjv", "ar-vandyck"]).expect("select ids");
+    let selected = select_translations(&["zh-cuv-s", "en-kjv", "ar-vandyck"]).expect("select ids");
     let selected_ids: Vec<&str> = selected.iter().map(|item| item.id).collect();
-    assert_eq!(
-        selected_ids,
-        vec!["zh-cuv-s", "en-kjv", "ar-vandyck"]
-    );
+    assert_eq!(selected_ids, vec!["zh-cuv-s", "en-kjv", "ar-vandyck"]);
 
     let by_language = select_translations(&["de"]).expect("select German");
     assert_eq!(by_language.len(), 1);
     assert_eq!(by_language[0].id, "de-luther1912");
 
-    let via_language_api =
-        translations_for_languages(&["de"]).expect("German language API");
+    let via_language_api = translations_for_languages(&["de"]).expect("German language API");
     assert_eq!(via_language_api.len(), 1);
     assert_eq!(via_language_api[0].id, "de-luther1912");
 
@@ -251,10 +253,7 @@ fn parse_reference_variants() {
     assert_eq!(reference.verse_end, Some(16));
 
     let error = parse_reference("3:16", None).expect_err("reference without a book");
-    assert!(matches!(
-        error,
-        ReferenceError::MissingBook
-    ));
+    assert!(matches!(error, ReferenceError::MissingBook));
 
     let john = canonical_book("JHN").expect("JHN");
     let continued = parse_reference("16:17", Some(john)).expect("continued reference");
@@ -287,9 +286,8 @@ fn parse_reference_variants() {
     assert_eq!(reference.verse_start, Some(16));
 
     let chinese_ccb = translation("zh-ccb");
-    let localized =
-        parse_reference_for_translation("创世记 1:1", chinese_ccb, None)
-            .expect("localized Chinese book name");
+    let localized = parse_reference_for_translation("创世记 1:1", chinese_ccb, None)
+        .expect("localized Chinese book name");
     assert_eq!(localized.book_id(), Some("GEN"));
     assert_eq!(localized.chapter, Some(1));
     assert_eq!(localized.verse_start, Some(1));
@@ -371,13 +369,11 @@ fn compare_verse_api() {
     assert!(all.references.len() >= 50);
 
     let language_filters: &[&str] = &["zh-Hans"];
-    let chinese =
-        compare_verse(&john, Some(language_filters)).expect("compare Simplified Chinese");
+    let chinese = compare_verse(&john, Some(language_filters)).expect("compare Simplified Chinese");
     assert_eq!(chinese.references.len(), 2);
 
     let empty_filters: &[&str] = &[];
-    let unfiltered =
-        compare_verse(&john, Some(empty_filters)).expect("empty filter means all");
+    let unfiltered = compare_verse(&john, Some(empty_filters)).expect("empty filter means all");
     assert_eq!(unfiltered.references.len(), all.references.len());
 
     let error = compare_verse(&john, Some(&["no-such-translation"])).expect_err("unknown filter");
@@ -402,8 +398,7 @@ fn statistics_api() {
     assert!(stats.bytes > 4_000_000 && stats.bytes < 5_000_000);
     assert!(stats.characters > 3_000_000);
 
-    let error =
-        statistics(Some("no-such-translation")).expect_err("unknown translation");
+    let error = statistics(Some("no-such-translation")).expect_err("unknown translation");
     assert!(matches!(error, BibleError::TranslationNotFound(_)));
 }
 
@@ -452,9 +447,7 @@ fn search_arabic_and_display_text() {
 #[test]
 fn search_limit_and_total_counts() {
     let all: Vec<&'static Translation> = translations().iter().collect();
-    let options = SearchOptions::new("the")
-        .with_translations(all)
-        .limit(5);
+    let options = SearchOptions::new("the").with_translations(all).limit(5);
     let result = search(&options).expect("limited search");
     assert!(result.truncated);
     assert_eq!(result.matches.len(), 5);
@@ -522,15 +515,35 @@ fn search_reports_usage_errors() {
 fn translation_metadata_is_complete() {
     for item in translations() {
         assert!(!item.id.is_empty(), "empty id");
-        assert!(!item.language_code.is_empty(), "{} empty language code", item.id);
-        assert!(!item.language_name.is_empty(), "{} empty language name", item.id);
-        assert!(!item.language_name_en.is_empty(), "{} empty English name", item.id);
+        assert!(
+            !item.language_code.is_empty(),
+            "{} empty language code",
+            item.id
+        );
+        assert!(
+            !item.language_name.is_empty(),
+            "{} empty language name",
+            item.id
+        );
+        assert!(
+            !item.language_name_en.is_empty(),
+            "{} empty English name",
+            item.id
+        );
         assert!(!item.title.is_empty(), "{} empty title", item.id);
         assert!(!item.title_en.is_empty(), "{} empty English title", item.id);
-        assert!(!item.abbreviation.is_empty(), "{} empty abbreviation", item.id);
+        assert!(
+            !item.abbreviation.is_empty(),
+            "{} empty abbreviation",
+            item.id
+        );
         assert!(!item.source_id.is_empty(), "{} empty source id", item.id);
         assert!(!item.source_url.is_empty(), "{} empty source URL", item.id);
-        assert!(!item.license_note.is_empty(), "{} empty license note", item.id);
+        assert!(
+            !item.license_note.is_empty(),
+            "{} empty license note",
+            item.id
+        );
         assert!(!item.copyright.is_empty(), "{} empty copyright", item.id);
     }
 }

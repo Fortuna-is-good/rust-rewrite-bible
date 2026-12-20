@@ -2,7 +2,7 @@
 
 ## Our Pledge
 
-We as members, contributors, and leaders pledge to make participation in the rust-bible community a harassment-free experience for everyone, regardless of age, body size, visible or invisible disability, ethnicity, sex characteristics, gender identity and expression, level of experience, education, socio-economic status, nationality, personal appearance, race, caste, color, religion, or sexual identity and orientation.
+We as members, contributors, and leaders pledge to make participation in the rust-rewrite-bible community a harassment-free experience for everyone, regardless of age, body size, visible or invisible disability, ethnicity, sex characteristics, gender identity and expression, level of experience, education, socio-economic status, nationality, personal appearance, race, caste, color, religion, or sexual identity and orientation.
 
 We pledge to act and interact in ways that contribute to an open, welcoming, diverse, inclusive, and healthy community.
 
@@ -59,7 +59,7 @@ This Code of Conduct is adapted from the [Contributor Covenant, version 2.1](htt
 
 ## 我们的承诺
 
-我们作为成员、贡献者和维护者，承诺让每个人参与 rust-bible 社区时都能免受骚扰，无论其年龄、体型、显性或隐性残疾、族裔、性特征、性别认同与表达、经验水平、教育程度、社会经济地位、国籍、外貌、种族、种姓、肤色、宗教或性取向如何。
+我们作为成员、贡献者和维护者，承诺让每个人参与 rust-rewrite-bible 社区时都能免受骚扰，无论其年龄、体型、显性或隐性残疾、族裔、性特征、性别认同与表达、经验水平、教育程度、社会经济地位、国籍、外貌、种族、种姓、肤色、宗教或性取向如何。
 
 我们承诺以有助于建设开放、友好、多元、包容和健康社区的方式行事和互动。
 

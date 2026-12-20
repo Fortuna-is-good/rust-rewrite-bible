@@ -1,6 +1,6 @@
-# rust-bible
+# Rust 重写圣经
 
-**English** | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
+**Rust Rewrite Bible** · **English** | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
 
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
 
@@ -115,7 +115,7 @@ cargo test
 cargo run --release -- languages
 ```
 
-The crate library is named `bible_rs`; the command-line binary is `rust-bible`.
+The Cargo package is `rust-rewrite-bible`; the library is `bible_rs`; the command-line binary is `rust-bible`.
 The first build is slow because the compiler has to read 443 MB of source. The
 second build is fast because the compiler would rather not do that again.
 
