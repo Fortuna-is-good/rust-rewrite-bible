@@ -1,0 +1,26 @@
+[package]
+name = "rust-bible"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "A dependency-free, multilingual offline Bible library and command-line reader in Rust"
+license-file = "LICENSE"
+readme = "README.md"
+keywords = ["bible", "scripture", "multilingual", "offline", "cli"]
+categories = ["command-line-utilities", "text-processing"]
+publish = false
+
+[lib]
+name = "bible_rs"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rust-bible"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
